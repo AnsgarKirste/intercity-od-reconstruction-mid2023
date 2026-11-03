@@ -1,0 +1,20 @@
+# Survey micro-data must never be committed.
+MiD2023*
+*Regional_Wege*
+*Regional_Personen*
+*Regional_Haushalte*
+*.sav
+
+# Environments and caches
+.venv/
+.repro_venv*/
+__pycache__/
+*.pyc
+.ipynb_checkpoints/
+
+# Large intermediate outputs
+*.zip
+
+# Regenerated outputs
+results/figures/
+results/fig1_stage/

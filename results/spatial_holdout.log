@@ -1,0 +1,75 @@
+======================================================================
+PACKAGE 5 - SPATIAL HOLDOUT (R1.3)
+======================================================================
+--------
+The 80 cities are partitioned into 10 groups. For group g, EVERY pair that has
+at least one endpoint in g is withheld; the training set consists only of pairs
+whose BOTH endpoints lie outside g. This removes the city-level information
+leakage that random pair-wise folds permit.
+
+Two partitions:
+  random      : np.random.RandomState(42).permutation of the 80 cities, split
+                into 10 contiguous blocks of 8.
+  geographic  : KMeans(n_clusters=10, random_state=42, n_init=10) on the
+                (lat, lon) coordinates from city_features.csv.
+
+Everything else is identical to the ensemble experiment: same five models, same
+weight strategies ('none' for the gravity models and the GP, 'log' for XGBoost
+and Random Forest), same target (weighted_sum), same Log-R2 definition, and the
+same reverse-flow enrichment with mask_prob=0.93 on both sides.
+
+NOTE on reverse flow: for a held-out pair (i,j) the reverse pair (j,i) also has
+an endpoint in g and is therefore withheld as well. The lookup against the
+training fold consequently returns 0 for every test row. The spatial holdout
+thus eliminates the reverse-flow shortcut by construction; this is measured and
+reported, not corrected.
+
+Group sizes (cities): random=[8, 8, 8, 8, 8, 8, 8, 8, 8, 8]  geographic=[24, 5, 9, 4, 4, 12, 7, 6, 3, 6]
+
+======================================================================
+PARTITION: random
+======================================================================
+  group 0: 8 cities, train=1303, test=346, rev_avail=0.000 | Ensemble Log-R2=0.4616
+  group 1: 8 cities, train=1417, test=232, rev_avail=0.000 | Ensemble Log-R2=0.5395
+  group 2: 8 cities, train=1310, test=339, rev_avail=0.000 | Ensemble Log-R2=0.3957
+  group 3: 8 cities, train=1283, test=366, rev_avail=0.000 | Ensemble Log-R2=0.5334
+  group 4: 8 cities, train=1241, test=408, rev_avail=0.000 | Ensemble Log-R2=0.5403
+  group 5: 8 cities, train=1300, test=349, rev_avail=0.000 | Ensemble Log-R2=0.4285
+  group 6: 8 cities, train=1328, test=321, rev_avail=0.000 | Ensemble Log-R2=0.5308
+  group 7: 8 cities, train=1433, test=216, rev_avail=0.000 | Ensemble Log-R2=0.5587
+  group 8: 8 cities, train=1370, test=279, rev_avail=0.000 | Ensemble Log-R2=0.3323
+  group 9: 8 cities, train=1356, test=293, rev_avail=0.000 | Ensemble Log-R2=0.4981
+
+======================================================================
+PARTITION: geographic
+======================================================================
+  group 0: 24 cities, train=835, test=814, rev_avail=0.000 | Ensemble Log-R2=0.4329
+  group 1: 5 cities, train=1519, test=130, rev_avail=0.000 | Ensemble Log-R2=0.3941
+  group 2: 9 cities, train=1375, test=274, rev_avail=0.000 | Ensemble Log-R2=0.2687
+  group 3: 4 cities, train=1487, test=162, rev_avail=0.000 | Ensemble Log-R2=0.4107
+  group 4: 4 cities, train=1502, test=147, rev_avail=0.000 | Ensemble Log-R2=0.4218
+  group 5: 12 cities, train=1264, test=385, rev_avail=0.000 | Ensemble Log-R2=0.3362
+  group 6: 7 cities, train=1415, test=234, rev_avail=0.000 | Ensemble Log-R2=0.3877
+  group 7: 6 cities, train=1444, test=205, rev_avail=0.000 | Ensemble Log-R2=0.3041
+  group 8: 3 cities, train=1557, test=92, rev_avail=0.000 | Ensemble Log-R2=0.4498
+  group 9: 6 cities, train=1401, test=248, rev_avail=0.000 | Ensemble Log-R2=0.1203
+
+==============================================================================================
+COMPARISON - mean Log-R2 over groups/folds
+==============================================================================================
+Model                     random 10-fold  spatial random   spatial geo   d(sp.rand)   d(sp.geo)
+----------------------------------------------------------------------------------------------
+Gravity_extended                  0.4760          0.4528        0.3262      -0.0232     -0.1498
+Gravity Interaction               0.4800          0.4505        0.3388      -0.0295     -0.1412
+XGBoost                           0.5349          0.4424        0.3006      -0.0925     -0.2343
+Random Forest                     0.5225          0.4417        0.3005      -0.0808     -0.2220
+Gaussian Process                  0.4273          0.3775        0.2702      -0.0498     -0.1572
+Ensemble                          0.5480          0.4819        0.3526      -0.0661     -0.1954
+
+Reverse-flow availability in the test sets:
+  spatial random      : mean 0.0000  max 0.0000
+  spatial geographic  : mean 0.0000  max 0.0000
+  (random 10-fold CV, for reference: see package 1 notes)
+
+Wrote -> spatial_holdout_groups.csv, spatial_holdout_summary.csv, spatial_holdout_predictions.csv
+Runtime: 12.2 min
