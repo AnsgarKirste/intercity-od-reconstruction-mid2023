@@ -1,15 +1,18 @@
 # Reconstructing a complete intercity origin-destination matrix from sparse survey data
 
-This repository accompanies a manuscript currently under review at the
-*European Transport Research Review*. Author details are withheld for
-double-anonymous peer review.
+Code, data and result tables accompanying the article
 
-It contains the reconstructed origin-destination (OD) matrix for the 80 largest
-German cities, the complete model pipeline that produces it, and the scripts for
-every analysis reported in the article.
+> A. Kirste, J. Müller-Ibold, E. Stumpf, *From Survey Sparsity to Complete
+> Origin-Destination Matrices: Combining Gravity Models and Machine Learning for
+> German Intercity Travel Demand*, European Transport Research Review.
 
-Archived at Zenodo: `10.5281/zenodo.23914867`. The DOI becomes resolvable once
-the record is published, which happens on acceptance of the article.
+Institute of Aerospace Systems (ILR), RWTH Aachen University.
+
+This repository contains the reconstructed origin-destination (OD) matrix for
+the 80 largest German cities, the complete model pipeline that produces it, and
+the scripts for every analysis reported in the article.
+
+Archived at Zenodo: https://doi.org/10.5281/zenodo.23914867
 
 ## What this is
 
@@ -68,8 +71,18 @@ The reported figures were produced with the pinned versions in
 `requirements.txt` on CPython 3.13. The allocation of ensemble weight between
 the two tree-based models depends on the library versions used, so a different
 environment reproduces the ensemble score but not necessarily the individual
-weights. This is discussed in the article, and `code/INDEX.md` lists which
-weight set each script uses.
+weights.
+
+The canonical run is the one labeled "article" in `code/INDEX.md`: weights
+0.4265 for XGBoost, 0.3270 for Random Forest, 0.1421 and 0.0779 for the two
+gravity specifications, 0.0265 for the Gaussian Process. Those are the values
+reported in the article, and `code/analysis/repro_pinned.py` reproduces them in
+the pinned environment, with the comparison in `results/repro_pinned.log`. The
+two other vectors listed in `code/INDEX.md` come from replays under a more
+recent library set. Individual model scores agree to four decimals across all
+three; only the split between XGBoost and Random Forest moves, which
+`code/analysis/weight_stability.py` shows to be a flat direction of the
+objective.
 
 All scripts locate their inputs through `code/paths.py` and are run from
 `code/`, for example `python analysis/pkg2_linear_metrics.py`.
@@ -115,17 +128,35 @@ code/      paths.py, models, pipeline, analysis and figure scripts
 results/   numerical results reported in the article
 ```
 
-## Licenses
+## License
 
 Code is released under the MIT license (`LICENSE`). The dataset in `data/` is
 released under CC BY 4.0 (`LICENSE-data`). The two differ because a Creative
 Commons license is not suited to software.
 
-## A note on citation
+## Citation
 
-If you use the dataset or the code, please cite the article. The reference will
-be added here once it is published.
+Please cite the article:
+
+Kirste, A., Müller-Ibold, J., and Stumpf, E. (2026). From Survey Sparsity to
+Complete Origin-Destination Matrices: Combining Gravity Models and Machine
+Learning for German Intercity Travel Demand. *European Transport Research
+Review*.
+
+The volume and the article DOI are recorded in the metadata of the archived
+record at [10.5281/zenodo.23914867](https://doi.org/10.5281/zenodo.23914867).
+Citation metadata for this repository are provided in `CITATION.cff`.
 
 The underlying survey should be cited as requested by the data provider:
 infas, DLR, IVT and infas 360 (2025). *Mobilität in Deutschland 2023*
 (commissioned by BMV) [data set]. Provided by the BASt MobilityData Campus.
+
+## Contact
+
+Correspondence to the first author:
+
+Ansgar Kirste, ORCID [0000-0003-0638-6840](https://orcid.org/0000-0003-0638-6840)
+
+At the time of this deposit: Institute of Aerospace Systems (ILR), RWTH Aachen
+University, kirste@ilr.rwth-aachen.de. Should this address no longer be
+reachable, the ORCID record gives the current affiliation.

@@ -1,0 +1,27 @@
+cff-version: 1.2.0
+message: "If you use this dataset or code, please cite the article."
+title: "Reconstructed intercity origin-destination matrix for 80 German cities from the MiD 2023 survey (data and code)"
+authors:
+  - family-names: Kirste
+    given-names: Ansgar
+    orcid: "https://orcid.org/0000-0003-0638-6840"
+    affiliation: "Institute of Aerospace Systems (ILR), RWTH Aachen University"
+  - family-names: Müller-Ibold
+    given-names: Jakob
+    orcid: "https://orcid.org/0009-0006-4393-215X"
+version: 1.0.0
+date-released: 2026-12-01
+doi: 10.5281/zenodo.23914867
+license: CC-BY-4.0
+preferred-citation:
+  type: article
+  title: "From Survey Sparsity to Complete Origin-Destination Matrices: Combining Gravity Models and Machine Learning for German Intercity Travel Demand"
+  authors:
+    - family-names: Kirste
+      given-names: Ansgar
+    - family-names: Müller-Ibold
+      given-names: Jakob
+    - family-names: Stumpf
+      given-names: Eike
+  journal: "European Transport Research Review"
+  year: 2026

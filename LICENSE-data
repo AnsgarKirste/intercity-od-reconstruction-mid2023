@@ -1,10 +1,15 @@
+Copyright (c) 2026 Ansgar Kirste, Jakob Müller-Ibold
+
 The dataset in data/ is licensed under the Creative Commons Attribution 4.0
-International Licence (CC BY 4.0).
+International License (CC BY 4.0).
 
 You are free to share and adapt the material for any purpose, including
-commercially, provided that you give appropriate credit.
+commercially, provided that you give appropriate credit. Attribute it as:
+Kirste, A., and Müller-Ibold, J. (2026). Reconstructed intercity
+origin-destination matrix for 80 German cities from the MiD 2023 survey.
+Zenodo. https://doi.org/10.5281/zenodo.23914867
 
-Full licence text: https://creativecommons.org/licenses/by/4.0/legalcode
+Full license text: https://creativecommons.org/licenses/by/4.0/legalcode
 
 The dataset is derived from the Mobilitaet in Deutschland (MiD) 2023 survey,
-which is itself not covered by this licence and is not redistributed here.
+which is itself not covered by this license and is not redistributed here.
