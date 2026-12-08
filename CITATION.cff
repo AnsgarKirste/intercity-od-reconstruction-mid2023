@@ -15,7 +15,8 @@ doi: 10.5281/zenodo.23914867
 license: CC-BY-4.0
 preferred-citation:
   type: article
-  title: "From Survey Sparsity to Complete Origin-Destination Matrices: Combining Gravity Models and Machine Learning for German Intercity Travel Demand"
+  title: "From survey sparsity to complete origin-destination matrices: combining gravity models and machine learning for German intercity travel demand"
+  doi: 10.1186/s12544-026-00879-1
   authors:
     - family-names: Kirste
       given-names: Ansgar
