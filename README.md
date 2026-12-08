@@ -141,10 +141,8 @@ Please cite the article:
 Kirste, A., Müller-Ibold, J., and Stumpf, E. (2026). From Survey Sparsity to
 Complete Origin-Destination Matrices: Combining Gravity Models and Machine
 Learning for German Intercity Travel Demand. *European Transport Research
-Review*.
+Review*. https://doi.org/10.1186/s12544-026-00879-1
 
-The volume and the article DOI are recorded in the metadata of the archived
-record at [10.5281/zenodo.23914867](https://doi.org/10.5281/zenodo.23914867).
 Citation metadata for this repository are provided in `CITATION.cff`.
 
 The underlying survey should be cited as requested by the data provider:
